@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+<style>
+    body {
+        background-color: #ffb6c1;
+        font-family: cursive;
+        text-align: center;
+        padding-top: 40px;
+        transition: background-color 0.5s;
+    }
+
+    h1 { color: red; margin-bottom: 15px; }
+
+    p { font-size: 1.4rem; margin-bottom: 25px; }
+
+    img { max-width: 100%; border-radius: 20px; border: 6px solid red; }
+
+    .btn {
+        margin-top: 20px;
+        font-size: 1.5rem;
+        padding: 12px 28px;
+        border-radius: 12px;
+        border: 2px solid black;
+        background-color: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn:hover {
+        background-color: #ff1e4d;
+        transform: scale(1.05);
+    }
+
+    .section {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    .section.active {
+        display: block;
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<!-- ====== First Section ====== -->
+<div id="section1" class="section active">
+    <h1>WILL YOU BE MY VALENTINE?? 💖</h1>
+    <img src="IMG_3556.jpeg" alt="Valentine Image" style="width:400px;height:500px;">
+    <br>
+    <button id="yesBtn" class="btn">YESS 💘</button>
+    <button id="noBtn" class="btn">NOOO 😈</button>
+</div>
+
+<!-- ====== Second Section ====== -->
+<div id="section2" class="section">
+    <h1>Good choice 😌❤️</h1>
+    <p>See what you would’ve missed if you clicked NO</p>
+    <img src="IMG_3008.jpeg" alt="What you would've missed">
+    <br>
+    <button id="nextBtn" class="btn">🫦 Click me 🥵</button>
+</div>
+
+<!-- ====== Third Section ====== -->
+<div id="section3" class="section">
+    <h1>This one’s just for you ❤️</h1>
+    <p>HAPPY VALENTINES BABY 🥰</p>
+    <a class="btn" href="https://drive.google.com/file/d/1DtM_jS5b7ouk6N6fjpVTBAA69Vk95qKy/view?usp=sharing" target="_blank">
+        Check this out ❤️
+    </a>
+</div>
+
+<script>
+    const sections = [ 
+        document.getElementById("section1"), 
+        document.getElementById("section2"), 
+        document.getElementById("section3") 
+    ];
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // NO button runs away
+    noBtn.addEventListener("mouseenter", () => {
+        const x = Math.random() * 400 - 200;
+        const y = Math.random() * 400 - 200;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    noBtn.addEventListener("click", () => location.reload());
+
+    // Helper function to switch sections with fade
+    function showSection(index) {
+        sections.forEach((sec, i) => {
+            if(i === index){
+                sec.classList.add("active");
+            } else {
+                sec.classList.remove("active");
+            }
+        });
+    }
+
+    // YES goes to section 2
+    yesBtn.addEventListener("click", () => {
+        showSection(1);
+    });
+
+    // Next goes to section 3
+    nextBtn.addEventListener("click", () => {
+        showSection(2);
+    });
+</script>
+
+</body>
+</html>
